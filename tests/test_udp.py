@@ -110,3 +110,26 @@ def test_delay_and_packet_loss(launch, tmp_path):
     assert dropped == {"data", "ack", "final ack"}
     assert target.read_bytes() == source.read_bytes()
     assert logs().count("Received sample.bin.") == 1
+
+
+def test_empty_retry_is_acknowledged_without_replacing_file(tmp_path, capsys, monkeypatch):
+    now = 100
+    monkeypatch.setattr(time, "monotonic", lambda: now)
+    receiver = Receiver(tmp_path, 1, A, timeout=15)
+    empty = b"s|0|empty.bin|0"
+    assert receiver.handle(A, empty) == b"a|1"
+    original = (tmp_path / "empty.bin").stat()
+    assert receiver.handle(B, b"s|0|busy|1") == b"a|1"
+    now += 1
+    assert receiver.handle(A, empty) == b"a|1"
+    assert receiver.handle(B, b"d|1|x") == b"a|0"
+    assert receiver.handle(A, empty) == b"a|1"
+    assert (tmp_path / "empty.bin").stat().st_ino == original.st_ino
+    log = capsys.readouterr().out
+    assert log.count("Received empty.bin.") == 1
+    assert "Overwriting" not in log
+    now += 14
+    assert receiver.handle(A, empty) == b"a|1"
+    assert "Overwriting empty.bin." in capsys.readouterr().out
+    assert receiver.handle(A, b"s|0|other|0") == b"a|1"
+    assert (tmp_path / "other").exists()

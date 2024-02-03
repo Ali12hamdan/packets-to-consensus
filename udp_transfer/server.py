@@ -32,6 +32,13 @@ class Upload:
             Path(self.stream.name).unlink(missing_ok=True)
 
 
+@dataclass(frozen=True)
+class Completion:
+    at: float
+    final_bit: int | None
+    empty_path: Path | None
+
+
 class Receiver:
     """One event loop owns all active files, indexed by source IP and port."""
 
@@ -43,14 +50,14 @@ class Receiver:
         self.address, self.timeout = address, timeout
         self.active: dict[Address, Upload] = {}
         # A lost final ACK must still be repeatable after releasing the slot.
-        self.finished: OrderedDict[Address, tuple[int, float]] = OrderedDict()
+        self.finished: OrderedDict[Address, Completion] = OrderedDict()
 
     def expire(self, now: float):
         for addr, upload in list(self.active.items()):
             if now - upload.touched >= self.timeout:
                 self.active.pop(addr).discard()
                 print(f"{addr}: Transfer timed out.")
-        while self.finished and now - next(iter(self.finished.values()))[1] >= self.timeout:
+        while self.finished and now - next(iter(self.finished.values())).at >= self.timeout:
             self.finished.popitem(last=False)
 
     def close(self):
@@ -64,7 +71,11 @@ class Receiver:
             print(f"{self.address}: Overwriting {upload.path.name}.")
         Path(upload.stream.name).replace(upload.path)
         del self.active[addr]
-        self.finished[addr] = (1 - upload.expected, upload.touched)
+        self.finished[addr] = Completion(
+            upload.touched,
+            1 - upload.expected if upload.size else None,
+            None if upload.size else upload.path,
+        )
         if len(self.finished) > max(1024, self.limit):
             self.finished.popitem(last=False)
         print(f"{self.address}: Received {upload.path.name}.")
@@ -90,6 +101,11 @@ class Receiver:
                 current.touched = now
                 return b"a|1"
             return b"n|1"
+        # Empty transfers finish in the START packet. A lost ACK causes a
+        # second START from the same socket, even if all slots are now busy.
+        last = self.finished.get(addr)
+        if size == 0 and last and last.empty_path == path:
+            return b"a|1"
         if len(self.active) >= self.limit or any(u.path == path for u in self.active.values()):
             return b"n|1"
         if path.is_dir() or path.is_symlink():
@@ -118,7 +134,7 @@ class Receiver:
             upload = self.active.get(addr)
             if upload is None:
                 last = self.finished.get(addr)
-                return f"a|{1 - bit}".encode() if last and last[0] == bit else None
+                return f"a|{1 - bit}".encode() if last and last.final_bit == bit else None
             if bit != upload.expected:
                 return f"a|{upload.expected}".encode()
             if upload.stream.tell() + len(payload) > upload.size:

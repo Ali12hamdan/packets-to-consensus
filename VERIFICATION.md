@@ -23,7 +23,7 @@ The server reads 20,480-byte datagrams. Only the start header is decoded. A data
 
 The [loss test](tests/test_udp.py) delays traffic by 1.1 seconds **in each direction** and discards a data packet, a regular acknowledgement and a final acknowledgement. It checks every received byte and counts the completion log entries. A separate run used the original client with a 64,511-byte PNG. After 12 retransmissions, the output matched the input byte for byte.
 
-An upload is staged next to the destination and atomically renamed on completion. Idle partial transfers expire after 60 seconds. Final acknowledgement records also expire and have a capacity limit. The one-bit protocol assumes a packet cannot arrive a full sequence cycle late. It has no transfer identifier or authentication.
+An upload is staged next to the destination and atomically renamed on completion. Idle partial transfers expire after 60 seconds. Final acknowledgement records also expire and have a capacity limit. For a zero-byte upload the start packet is also the last packet. While the completion record exists, repeating the same empty filename from the same sender address and port is treated as a retry. The packet format cannot distinguish an intentional identical upload in that interval. Use a fresh socket to start a new one. The one-bit protocol assumes a packet cannot arrive a full sequence cycle late. It has no transfer identifier or authentication.
 
 ## TCP sorting
 
