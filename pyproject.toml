@@ -1,0 +1,30 @@
+[project]
+name = "packets-to-consensus"
+version = "0.1.0"
+description = "Six runnable Python systems, from datagrams to replicated state"
+requires-python = ">=3.11"
+dependencies = [
+  "grpcio>=1.71,<2",
+  "grpcio-tools>=1.71,<2",
+  "pyzmq>=26,<29",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "chord", "raft", "tic_tac_toe", "weather"]
+addopts = "-ra --strict-markers"
+markers = ["integration: opens loopback sockets or launches subprocesses"]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["*_pb2*.py", "*_pb2*.pyi"]
+line-length = 96
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
