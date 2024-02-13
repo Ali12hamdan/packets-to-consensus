@@ -16,6 +16,12 @@ def check_explorer(page):
         assert page.locator("#slot").inner_text().lower() == f"slot {example['slot']}"
         page.locator("#sample").click()
 
+    page.locator("#key").fill("")
+    assert page.locator("#path").inner_text() == "Enter a key"
+    assert page.locator("#links path, #members .owns").count() == 0
+    page.locator("#key").fill("Kazan")
+    assert page.locator("#path").inner_text() == "2 → 16 → 24"
+
     for i, node in enumerate(ring.ordered):
         page.locator("#members button").nth(i).click()
         # Consecutive single-byte keys exercise the entire identifier space.

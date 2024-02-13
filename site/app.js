@@ -41,13 +41,20 @@ function drawHop(from, to) {
 }
 
 function lookup() {
-  const slot = slotOf(keyInput.value);
-  const path = routes[entry][slot];
+  const slot = keyInput.value ? slotOf(keyInput.value) : null;
+  const path = slot === null ? [] : routes[entry][slot];
   const owner = path.at(-1);
-  byId("owner").textContent = owner;
-  byId("slot").textContent = "Slot " + slot;
-  byId("path").textContent = path.length === 1 ? `${owner} · local` : path.join(" → ");
-  byId("path").setAttribute("aria-label", `Slot ${slot}, route ${path.join(" to ")}, owner ${owner}`);
+  byId("owner").textContent = owner ?? "–";
+  byId("slot").textContent = slot === null ? "No key" : "Slot " + slot;
+  keyInput.setAttribute("aria-invalid", slot === null);
+  const route = byId("path");
+  if (slot === null) {
+    route.textContent = "Enter a key";
+    route.removeAttribute("aria-label");
+  } else {
+    route.textContent = path.length === 1 ? `${owner} · local` : path.join(" → ");
+    route.setAttribute("aria-label", `Slot ${slot}, route ${path.join(" to ")}, owner ${owner}`);
+  }
   byId("links").replaceChildren();
   path.slice(1).forEach((to, i) => drawHop(path[i], to));
   nodes.forEach((node, i) => {

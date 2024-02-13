@@ -79,6 +79,14 @@ def test_ring_over_grpc(launch, ids):
         for serial, node_id in enumerate(ids):
             table = stubs[serial].GetFingerTable(pb2.GetFingerTableMessage(), timeout=3)
             assert table.finger_table == str(list(ring.fingers(node_id)))
+        for rpc_method, request in (
+            (stubs[0].SaveData, pb2.SaveDataMessage(key="", text="test")),
+            (stubs[0].FindData, pb2.FindDataMessage(key="")),
+            (stubs[0].RemoveData, pb2.RemoveDataMessage(key="")),
+        ):
+            with pytest.raises(grpc.RpcError) as error:
+                rpc_method(request, timeout=3)
+            assert error.value.code() == grpc.StatusCode.INVALID_ARGUMENT
         for target in range(32):
             key = chr(64 + (target - 1) % 32)
             assert ring.get_target_id(key) == target
