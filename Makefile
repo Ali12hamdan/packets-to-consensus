@@ -59,3 +59,9 @@ help:
 	@echo "make browser  Exercise the site in local Chrome"
 	@echo "make cover    Refresh the repository preview image"
 	@echo "See RUN.md for the server and client commands for each system."
+
+# Standalone demos import generated bindings from each service directory.
+DEMO := PYTHONPATH=chord:raft:tic_tac_toe:weather $(PY) -m
+.PHONY: demo-election
+demo-election: proto
+	$(DEMO) demos.election $(ARGS)

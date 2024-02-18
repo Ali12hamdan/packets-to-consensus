@@ -1,0 +1,164 @@
+[
+  {
+    "action": "Split the vote",
+    "roles": [
+      "Candidate",
+      "Candidate",
+      "Follower",
+      "Follower"
+    ],
+    "votes": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "values": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "terms": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "action": "Neither wins",
+    "roles": [
+      "Follower",
+      "Follower",
+      "Follower",
+      "Follower"
+    ],
+    "votes": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "values": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "terms": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "action": "Elect 0 and add 3",
+    "roles": [
+      "Leader",
+      "Follower",
+      "Follower",
+      "Follower"
+    ],
+    "votes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "values": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "terms": [
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "action": "Pause leader 0",
+    "roles": [
+      "Paused",
+      "Follower",
+      "Follower",
+      "Follower"
+    ],
+    "votes": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "values": [
+      null,
+      3,
+      3,
+      3
+    ],
+    "terms": [
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "action": "Elect 2 and add 2",
+    "roles": [
+      "Paused",
+      "Follower",
+      "Leader",
+      "Follower"
+    ],
+    "votes": [
+      null,
+      2,
+      2,
+      2
+    ],
+    "values": [
+      null,
+      5,
+      5,
+      5
+    ],
+    "terms": [
+      2,
+      3,
+      3,
+      3
+    ]
+  },
+  {
+    "action": "Rejoin node 0",
+    "roles": [
+      "Follower",
+      "Follower",
+      "Leader",
+      "Follower"
+    ],
+    "votes": [
+      null,
+      2,
+      2,
+      2
+    ],
+    "values": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "terms": [
+      3,
+      3,
+      3,
+      3
+    ]
+  }
+]

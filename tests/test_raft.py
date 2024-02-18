@@ -193,3 +193,22 @@ def test_majority_and_commit_exact_snapshot(size, quorum):
             assert handler.state == "Follower" and handler.term == term + 1
     finally:
         handler.close()
+
+
+@pytest.mark.integration
+def test_split_vote_then_failover_over_grpc():
+    from demos.election import run
+
+    split, lost, first, paused, second, healed = run()
+    assert split["votes"] == [0, 1, 0, 1]
+    assert split["roles"].count("Candidate") == 2
+    assert lost["roles"] == ["Follower"] * 4
+    assert lost["terms"] == [1, 1, 1, 1]
+    assert first["roles"] == ["Leader", "Follower", "Follower", "Follower"]
+    assert first["terms"] == [2] * 4 and first["values"] == [3] * 4
+    assert paused["roles"][0] == "Paused"
+    assert second["roles"] == ["Paused", "Follower", "Leader", "Follower"]
+    assert second["votes"] == [None, 2, 2, 2]
+    assert second["values"] == [None, 5, 5, 5]
+    assert healed["terms"] == [3] * 4 and healed["values"] == [5] * 4
+    assert healed["roles"] == ["Follower", "Follower", "Leader", "Follower"]
