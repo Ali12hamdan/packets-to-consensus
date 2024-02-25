@@ -99,13 +99,16 @@ def run(address, root: Path, count: int, numbers: int, threads: int, processes: 
 
     started = time.monotonic()
     download_unsorted_files(address, unsorted_dir, count, numbers, threads)
-    print(f"Files download time: {time.monotonic() - started:.3f}", flush=True)
+    downloaded = time.monotonic() - started
+    print(f"Files download time: {downloaded:.3f}", flush=True)
 
     started = time.monotonic()
     pairs = [(unsorted_dir / f"{i}.txt", sorted_dir / f"{i}.txt") for i in range(count)]
     with multiprocessing.get_context("spawn").Pool(min(CPU_COUNT, count, processes)) as pool:
         pool.map(create_sorted_file, pairs, chunksize=1)
-    print(f"Sorting time: {time.monotonic() - started:.3f}")
+    sorted_in = time.monotonic() - started
+    print(f"Sorting time: {sorted_in:.3f}")
+    return downloaded, sorted_in
 
 
 if __name__ == "__main__":

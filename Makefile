@@ -65,3 +65,10 @@ DEMO := PYTHONPATH=chord:raft:tic_tac_toe:weather $(PY) -m
 .PHONY: demo-election
 demo-election: proto
 	$(DEMO) demos.election $(ARGS)
+
+.PHONY: demo-tcp benchmark
+demo-tcp:
+	$(PY) -m demos.tcp --quick $(ARGS)
+
+benchmark:
+	$(PY) -m demos.tcp $(ARGS)

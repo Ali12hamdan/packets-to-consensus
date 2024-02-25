@@ -104,3 +104,15 @@ def test_truncated_download_retries_without_publishing(tmp_path, monkeypatch):
     client.download(("localhost", 0), destination, 3)
     assert destination.read_bytes() == b"10,-6,25"
     assert not list(tmp_path.glob("*.part"))
+
+
+def test_seeded_batches_ignore_completion_order():
+    with (
+        server.NumberServer(("127.0.0.1", 0), seed=12) as a,
+        server.NumberServer(("127.0.0.1", 0), seed=12) as b,
+    ):
+        first, second = a.generator(), a.generator()
+        draws = [b.generator().random() for _ in range(2)]
+        assert second.random() == draws[1]
+        assert first.random() == draws[0]
+        assert draws[0] != draws[1]

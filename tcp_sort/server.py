@@ -13,7 +13,7 @@ LIMIT = 999_999_999
 class NumberHandler(socketserver.BaseRequestHandler):
     def handle(self):
         self.request.settimeout(30)
-        draw = random.Random().randint
+        draw = self.server.generator().randint
         try:
             # Bound peak memory per connection even for very large lists.
             for start in range(0, self.server.numbers, 8192):
@@ -30,12 +30,25 @@ class NumberServer(socketserver.ThreadingTCPServer):
     allow_reuse_address = True
     request_queue_size = socket.SOMAXCONN
 
-    def __init__(self, address, numbers=NUMBER_COUNT, max_clients=16):
+    def __init__(self, address, numbers=NUMBER_COUNT, max_clients=16, seed=None):
         if numbers <= 0 or max_clients <= 0:
             raise ValueError("Both numbers and max_clients must be positive")
+        self.seed = seed
+        self.sequence = 0
+        self.seed_lock = threading.Lock()
         self.numbers = numbers
         self.slots = threading.BoundedSemaphore(max_clients)
         super().__init__(address, NumberHandler)
+
+    def generator(self):
+        # A fresh seeded server emits the same batch, regardless of which
+        # download worker receives each list. Normal servers use system entropy.
+        if self.seed is None:
+            return random.Random()
+        with self.seed_lock:
+            seed = self.seed + self.sequence
+            self.sequence += 1
+        return random.Random(seed)
 
     def process_request(self, request, client_address):
         self.slots.acquire()
