@@ -1,0 +1,64 @@
+{
+  "files": 24,
+  "numbers": 100000,
+  "seed": 2024,
+  "rounds": 5,
+  "batch_sha256": "237e9300aa337d92b2b97b2d205c5d7ffd7b8fd29560e69058228cda44042f7e",
+  "modes": [
+    {
+      "name": "Sequential",
+      "threads": 1,
+      "processes": 1,
+      "trials": [
+        {
+          "download": 0.830536,
+          "sort": 1.018879
+        },
+        {
+          "download": 0.908587,
+          "sort": 0.974039
+        },
+        {
+          "download": 0.890472,
+          "sort": 1.1312
+        },
+        {
+          "download": 0.905631,
+          "sort": 0.84189
+        },
+        {
+          "download": 0.9103,
+          "sort": 0.955205
+        }
+      ]
+    },
+    {
+      "name": "Parallel",
+      "threads": 6,
+      "processes": 4,
+      "trials": [
+        {
+          "download": 0.915621,
+          "sort": 0.423204
+        },
+        {
+          "download": 1.020872,
+          "sort": 0.44594
+        },
+        {
+          "download": 0.921868,
+          "sort": 0.431316
+        },
+        {
+          "download": 0.943799,
+          "sort": 0.37726
+        },
+        {
+          "download": 0.936491,
+          "sort": 0.503791
+        }
+      ]
+    }
+  ],
+  "environment": "Linux x86_64, Python 3.12.13, 12 logical CPUs visible"
+}
