@@ -1,0 +1,101 @@
+{
+  "normal": {
+    "bytes": 24576,
+    "completions": 1,
+    "events": [
+      {
+        "packet": "START",
+        "bit": 0,
+        "ack": 1,
+        "dropped": false,
+        "added": 0,
+        "written": 0,
+        "published": false
+      },
+      {
+        "packet": "DATA",
+        "bit": 1,
+        "ack": 0,
+        "dropped": false,
+        "added": 20476,
+        "written": 20476,
+        "published": false
+      },
+      {
+        "packet": "DATA",
+        "bit": 0,
+        "ack": 1,
+        "dropped": false,
+        "added": 4100,
+        "written": 24576,
+        "published": true
+      }
+    ]
+  },
+  "lost": {
+    "bytes": 24576,
+    "completions": 1,
+    "events": [
+      {
+        "packet": "START",
+        "bit": 0,
+        "ack": 1,
+        "dropped": false,
+        "added": 0,
+        "written": 0,
+        "published": false
+      },
+      {
+        "packet": "DATA",
+        "bit": 1,
+        "ack": 0,
+        "dropped": false,
+        "added": 20476,
+        "written": 20476,
+        "published": false
+      },
+      {
+        "packet": "DATA",
+        "bit": 0,
+        "ack": 1,
+        "dropped": true,
+        "added": 4100,
+        "written": 24576,
+        "published": true
+      },
+      {
+        "packet": "DATA",
+        "bit": 0,
+        "ack": 1,
+        "dropped": false,
+        "added": 0,
+        "written": 24576,
+        "published": true
+      }
+    ]
+  },
+  "empty": {
+    "bytes": 0,
+    "completions": 1,
+    "events": [
+      {
+        "packet": "START",
+        "bit": 0,
+        "ack": 1,
+        "dropped": true,
+        "added": 0,
+        "written": 0,
+        "published": true
+      },
+      {
+        "packet": "START",
+        "bit": 0,
+        "ack": 1,
+        "dropped": false,
+        "added": 0,
+        "written": 0,
+        "published": true
+      }
+    ]
+  }
+}

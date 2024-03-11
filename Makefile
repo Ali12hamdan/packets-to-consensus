@@ -72,3 +72,7 @@ demo-tcp:
 
 benchmark:
 	$(PY) -m demos.tcp $(ARGS)
+
+.PHONY: demo-udp
+demo-udp:
+	$(DEMO) demos.udp $(ARGS)
