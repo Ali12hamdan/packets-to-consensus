@@ -13,3 +13,7 @@ test:
 	$(PY) -m pytest -q
 
 check: lint test
+
+.PHONY: full
+full:
+	$(PY) scripts/full_sort.py
