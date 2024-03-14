@@ -76,3 +76,7 @@ benchmark:
 .PHONY: demo-udp
 demo-udp:
 	$(DEMO) demos.udp $(ARGS)
+
+.PHONY: demo-weather
+demo-weather:
+	$(DEMO) demos.weather $(ARGS)

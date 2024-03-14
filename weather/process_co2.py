@@ -8,10 +8,15 @@ import zmq
 from streams import STATION, readings
 
 
+def alert(ppm: float) -> bool:
+    """Simulated event for the topic demo."""
+    return ppm > 400
+
+
 def monitor(station: str, path: Path):
     with zmq.Context() as ctx:
         for _, data in readings(ctx, station, "co2", path, threading.Event()):
-            if data["co2"] > 400:
+            if alert(data["co2"]):
                 print("Danger Zone! Please do not leave home", flush=True)
 
 

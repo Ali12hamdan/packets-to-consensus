@@ -1,0 +1,314 @@
+{
+  "samples": [
+    {
+      "second": 0,
+      "temperature": 8,
+      "humidity": 70
+    },
+    {
+      "second": 20,
+      "temperature": 28,
+      "humidity": 50
+    }
+  ],
+  "alarms": [
+    {
+      "second": 10,
+      "ppm": 400,
+      "alert": false
+    },
+    {
+      "second": 25,
+      "ppm": 400.1,
+      "alert": true
+    }
+  ],
+  "steps": [
+    {
+      "second": 25,
+      "average": [
+        18.0,
+        60.0
+      ],
+      "active": [
+        0,
+        20
+      ],
+      "advice": "Wear spring/autumn clothes"
+    },
+    {
+      "second": 26,
+      "average": [
+        18.0,
+        60.0
+      ],
+      "active": [
+        0,
+        20
+      ],
+      "advice": "Wear spring/autumn clothes"
+    },
+    {
+      "second": 27,
+      "average": [
+        18.0,
+        60.0
+      ],
+      "active": [
+        0,
+        20
+      ],
+      "advice": "Wear spring/autumn clothes"
+    },
+    {
+      "second": 28,
+      "average": [
+        18.0,
+        60.0
+      ],
+      "active": [
+        0,
+        20
+      ],
+      "advice": "Wear spring/autumn clothes"
+    },
+    {
+      "second": 29,
+      "average": [
+        18.0,
+        60.0
+      ],
+      "active": [
+        0,
+        20
+      ],
+      "advice": "Wear spring/autumn clothes"
+    },
+    {
+      "second": 30,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 31,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 32,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 33,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 34,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 35,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 36,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 37,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 38,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 39,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 40,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 41,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 42,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 43,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 44,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 45,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 46,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 47,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 48,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 49,
+      "average": [
+        28.0,
+        50.0
+      ],
+      "active": [
+        20
+      ],
+      "advice": "Wear light clothes"
+    },
+    {
+      "second": 50,
+      "average": null,
+      "active": [],
+      "advice": "No recent weather data"
+    }
+  ]
+}
