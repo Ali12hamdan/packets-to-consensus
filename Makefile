@@ -80,3 +80,7 @@ demo-udp:
 .PHONY: demo-weather
 demo-weather:
 	$(DEMO) demos.weather $(ARGS)
+
+.PHONY: demo-games
+demo-games: proto
+	$(DEMO) demos.games $(ARGS)
