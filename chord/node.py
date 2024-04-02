@@ -10,12 +10,14 @@ from ring import Ring, Router, topology
 
 
 class NodeHandler(rpc.ChordServicer):
-    def __init__(self, ring: Ring, serial: int):
+    def __init__(self, ring: Ring, serial: int, *, endpoints: list[str] | None = None):
         self.router = Router(ring, ring.members[serial])
         self.id = self.router.id
         self.data: dict[str, str] = {}
         self.channels = {
-            peer: grpc.aio.insecure_channel(ring.address(index))
+            peer: grpc.aio.insecure_channel(
+                endpoints[index] if endpoints is not None else ring.address(index)
+            )
             for index, peer in enumerate(ring.members)
             if peer in self.router.fingers and peer != self.id
         }

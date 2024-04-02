@@ -84,3 +84,11 @@ demo-weather:
 .PHONY: demo-games
 demo-games: proto
 	$(DEMO) demos.games $(ARGS)
+
+.PHONY: demo-chord demo-raft demos
+demo-chord: proto
+	$(DEMO) demos.chord $(ARGS)
+
+demo-raft: demo demo-election
+
+demos: demo-udp demo-tcp demo-weather demo-games demo-chord demo-raft

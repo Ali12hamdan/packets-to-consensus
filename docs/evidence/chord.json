@@ -1,0 +1,42 @@
+{
+  "key": "Kazan",
+  "value": "city",
+  "slot": 22,
+  "events": [
+    {
+      "action": "Save",
+      "route": [
+        2,
+        16,
+        24
+      ],
+      "result": "Saved"
+    },
+    {
+      "action": "Find",
+      "route": [
+        31,
+        16,
+        24
+      ],
+      "result": "city"
+    },
+    {
+      "action": "Remove",
+      "route": [
+        16,
+        24
+      ],
+      "result": "Removed"
+    },
+    {
+      "action": "Find",
+      "route": [
+        25,
+        16,
+        24
+      ],
+      "result": "Missing"
+    }
+  ]
+}
