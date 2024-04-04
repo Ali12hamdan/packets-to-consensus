@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package tic_tac_toe;
+
+// Enum for player marks
+enum Mark {
+  MARK_NOUGHT = 0;
+  MARK_CROSS = 1;
+}
+
+// A message representing a move in the game
+message Move {
+  Mark mark = 1;
+  int32 cell = 2;
+}
+
+// A message representing a game state
+message Game {
+  int32 id = 1;
+  bool is_finished = 2;
+  optional Mark winner = 3;
+  optional Mark turn = 4;
+  repeated Move moves = 5;
+}
+
+// Service definition
+service TicTacToe {
+  rpc CreateGame(CreateGameRequest) returns (Game) {};
+  rpc GetGame(GetGameRequest) returns (Game) {};
+  rpc MakeMove(MakeMoveRequest) returns (Game) {};
+}
+
+// Request messages
+message CreateGameRequest {}
+
+message GetGameRequest {
+  int32 game_id = 1;
+}
+
+message MakeMoveRequest {
+  int32 game_id = 1;
+  Move move = 2;
+}
