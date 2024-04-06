@@ -2,8 +2,9 @@
 
 import json
 import threading
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from datetime import datetime
+from itertools import islice
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -30,7 +31,7 @@ def receive():
 
         def collect(topic):
             log = Path(work) / f"{topic}.log"
-            return list(readings(ctx, endpoint, topic, log, stop))
+            return list(islice(readings(ctx, endpoint, topic, log, stop), 2))
 
         with ThreadPoolExecutor(2) as pool:
             jobs = {topic: pool.submit(collect, topic) for topic in ("weather", "co2")}
@@ -45,13 +46,8 @@ def receive():
                 for second, topic, fields in EVENTS:
                     stamp = datetime(2024, 1, 1, 12, 0, second).strftime(TIME_FORMAT)
                     pub.send_string(topic + " " + json.dumps(dict(time=stamp, **fields)))
-                # The subscribers flush each validated message before yielding it.
-                paths = [Path(work) / f"{topic}.log" for topic in jobs]
-                for _ in range(300):
-                    if all(p.exists() and len(p.read_text().splitlines()) == 2 for p in paths):
-                        break
-                    stop.wait(0.01)
-                else:
+                _, pending = wait(jobs.values(), timeout=3)
+                if pending:
                     raise TimeoutError("Missing topic data")
             finally:
                 stop.set()
