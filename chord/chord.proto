@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package chord;
+
+service Chord {
+  rpc GetFingerTable(GetFingerTableMessage) returns (FingerTableResponse);
+  rpc SaveData(SaveDataMessage) returns (NodeResponse);
+  rpc RemoveData(RemoveDataMessage) returns (NodeResponse);
+  rpc FindData(FindDataMessage) returns (DataResponse);
+}
+
+message GetFingerTableMessage {
+}
+
+message FingerTableResponse {
+  string finger_table = 1;
+}
+
+message SaveDataMessage {
+  string key = 1;
+  string text = 2;
+}
+
+message RemoveDataMessage {
+  string key = 1;
+}
+
+message FindDataMessage {
+  string key = 1;
+}
+
+message NodeResponse {
+  bool status = 1;
+  int32 node_id = 2;
+}
+
+message DataResponse {
+  string data = 1;
+  int32 node_id = 2;
+  bool found = 3;
+}
