@@ -22,6 +22,7 @@ def check_explorer(page):
     page.locator("#key").fill("Kazan")
     assert page.locator("#path").inner_text() == "2 → 16 → 24"
 
+    page.locator("#finger-details summary").click()
     for i, node in enumerate(ring.ordered):
         page.locator("#members button").nth(i).click()
         # Consecutive single-byte keys exercise the entire identifier space.
@@ -32,6 +33,12 @@ def check_explorer(page):
             assert page.locator("#owner").inner_text() == str(path[-1])
             expected = " → ".join(map(str, path)) if len(path) > 1 else f"{node} · local"
             assert page.locator("#path").inner_text() == expected
+            chosen = page.locator("#fingers .chosen td:last-child")
+            if len(path) == 1:
+                assert chosen.count() == 0
+            else:
+                assert chosen.inner_text() == f"{path[1]} ← next"
+    page.locator("#finger-details summary").click()
 
     for i, step in enumerate(data["trace"]):
         page.locator("#steps button").nth(i).click()

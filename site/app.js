@@ -40,10 +40,35 @@ function drawHop(from, to) {
   byId("links").append(arrow);
 }
 
+function showFingers(slot, path) {
+  const table = observations.fingers[entry];
+  const next = path[1];
+  const chosen = next === table[0] ? 0 : table.lastIndexOf(next);
+  byId("finger-summary").textContent = "Node " + entry;
+  byId("fingers").replaceChildren(...table.map((peer, i) => {
+    const row = document.createElement("tr");
+    const step = 2 ** i;
+    const start = (entry + step) % routes[entry].length;
+    row.insertCell().textContent = "+" + step;
+    row.insertCell().textContent = start;
+    row.insertCell().textContent = i === chosen ? peer + " ← next" : peer;
+    row.classList.toggle("chosen", i === chosen);
+    return row;
+  }));
+  let note = "Each start slot points to the first node at or after it, wrapping at 32.";
+  if (slot !== null) {
+    if (path.length === 1) note = `Node ${entry} already owns slot ${slot}. No forwarding needed.`;
+    else if (chosen === 0) note = `The immediate successor ${next} owns slot ${slot}.`;
+    else note = `The largest usable finger sends the request to ${next} without passing slot ${slot}.`;
+  }
+  byId("finger-note").textContent = note;
+}
+
 function lookup() {
   const slot = keyInput.value ? slotOf(keyInput.value) : null;
   const path = slot === null ? [] : routes[entry][slot];
   const owner = path.at(-1);
+  showFingers(slot, path);
   byId("owner").textContent = owner ?? "–";
   byId("slot").textContent = slot === null ? "No key" : "Slot " + slot;
   keyInput.setAttribute("aria-invalid", slot === null);

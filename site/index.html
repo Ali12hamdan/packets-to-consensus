@@ -60,6 +60,14 @@
           <button type="button" class="cycle" id="sample" aria-label="Try next example" title="Try next example">↻</button>
         </div>
         <p class="hint">Choose a node or type a key. Routes come from the <a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/chord/ring.py">Python router</a>.</p>
+        <details id="finger-details">
+          <summary>Inspect the finger table <span id="finger-summary"></span></summary>
+          <table>
+            <thead><tr><th>Offset</th><th>Start slot</th><th>Next node</th></tr></thead>
+            <tbody id="fingers"></tbody>
+          </table>
+          <p id="finger-note"></p>
+        </details>
       </section>
     </div>
   </div>

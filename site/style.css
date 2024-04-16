@@ -211,3 +211,13 @@ footer span { margin-right: auto; font-weight: 600; }
   .cluster { margin: 22px auto; }
   .evidence span { width: 100%; }
 }
+
+#finger-details { margin-top: 16px; font-size: 14px; color: var(--quiet); }
+#finger-details summary { padding: 10px 0; color: var(--mint); cursor: pointer; }
+#finger-summary { float: right; font: 14px var(--mono); color: var(--quiet); }
+#finger-details table { width: 100%; margin-top: 8px; border-collapse: collapse; font: 14px var(--mono); }
+#finger-details th, #finger-details td { padding: 7px; text-align: left; }
+#finger-details th { font-size: 12px; }
+#fingers tr { border-top: 1px solid #ffffff20; }
+.chosen { background: #245055; color: var(--mint); }
+#finger-note { margin-top: 10px; line-height: 1.5; }

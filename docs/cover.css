@@ -1,5 +1,5 @@
 /* Framing for the 1280 × 640 social preview, rendered from the explorer. */
-header, main, footer, .intro p, .actions, .explorer h2, .controls, .hint {
+header, main, footer, .intro p, .actions, .explorer h2, .controls, .hint, #finger-details {
   display: none;
 }
 .hero { height: 640px; padding: 0; width: 1110px; gap: 5%; }
