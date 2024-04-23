@@ -46,6 +46,7 @@ def check_explorer(page):
         assert page.locator(".cluster strong").all_text_contents() == values
         assert page.locator("#total").text_content() == f"Proposed {step['proposed']}"
 
+    page.locator('.menu a[href="#chord"]').click()
     page.locator("#wrap").click()
     assert page.locator("#path").inner_text() == "31 → 2"
     for width in (320, 390, 768, 820, 1024, 1440):

@@ -5,15 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Packets to Consensus · Ali Hamdan</title>
   <meta property="og:title" content="Packets to Consensus · Ali Hamdan">
-  <meta property="og:description" content="Trace a Chord lookup and replay quorum loss across three replicas. Explore six runnable Python network systems.">
+  <meta property="og:description" content="Explore six recorded experiments, from dropped UDP acknowledgements to split votes and leader recovery.">
   <meta property="og:image" content="https://ali12hamdan.github.io/packets-to-consensus/social.png">
   <meta property="og:url" content="https://ali12hamdan.github.io/packets-to-consensus/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Six runnable Python network systems by Ali Hamdan. Trace a Chord lookup and replay a three-node counter losing its majority.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="experiments.css">
   <script defer src="data.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="experiments.js"></script>
 </head>
 <body>
   <a class="skip" href="#systems">Skip to systems</a>
@@ -22,7 +24,7 @@
       <a class="brand" href="#top"><img src="mark.svg" width="38" height="38" alt=""> Ali Hamdan</a>
       <nav aria-label="Page">
         <a href="#systems">Systems</a>
-        <a href="#quorum">Replay</a>
+        <a href="#quorum">Quorum</a>
         <a class="repo" href="https://github.com/Ali12hamdan/packets-to-consensus">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
@@ -30,7 +32,7 @@
       <div class="intro">
         <div class="eyebrow"><span class="pulse"></span> Distributed systems in Python</div>
         <h1>Packets to<br><span>Consensus</span></h1>
-        <p>What happens when a message goes missing? Follow six experiments from the first UDP packet to a leader losing its majority.</p>
+        <p>Drop an acknowledgement, race eight players or split a vote. Explore six Python systems through recorded runs and interactive diagrams.</p>
         <div class="actions">
           <a class="primary" href="#systems">Explore all six <span aria-hidden="true">↓</span></a>
           <a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md">Run locally <span aria-hidden="true">↗</span></a>
@@ -72,46 +74,99 @@
     </div>
   </div>
   <main>
-    <section class="wrap section" id="systems">
-      <div class="eyebrow">System index</div>
-      <h2>Six ways to move data</h2>
-      <div class="index">
-        <article>
-          <span class="number">01</span>
-          <div><h3>Reliable uploads</h3><span class="tech">UDP · Stop-and-wait</span></div>
-          <p>Drop the final acknowledgement. The client retries and the server saves the file exactly once.</p>
-          <div class="links"><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md#reliable-udp">Run</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/tree/main/udp_transfer">Code</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/tests/test_udp.py">Tests</a></div>
-        </article>
-        <article>
-          <span class="number">02</span>
-          <div><h3>Parallel sorting</h3><span class="tech">TCP · Threads &amp; processes</span></div>
-          <p>Download 100 lists over TCP and verify all 25 million integers after sorting them in parallel.</p>
-          <div class="links"><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md#concurrent-tcp">Run</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/tree/main/tcp_sort">Code</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/tests/test_tcp.py">Tests</a></div>
-        </article>
-        <article>
-          <span class="number">03</span>
-          <div><h3>Weather streams</h3><span class="tech">ZeroMQ · Publish/subscribe</span></div>
-          <p>Pause the publisher. Queries discard readings as they pass the 30-second window, even in silence.</p>
-          <div class="links"><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md#weather-streams">Run</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/tree/main/weather">Code</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/tests/test_weather.py">Tests</a></div>
-        </article>
-        <article>
-          <span class="number">04</span>
-          <div><h3>Multiplayer games</h3><span class="tech">gRPC · Concurrent turns</span></div>
-          <p>Race eight opening moves in each of 16 Tic-Tac-Toe games. Only one move per game can win the race.</p>
-          <div class="links"><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md#multiplayer-tic-tac-toe">Run</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/tree/main/tic_tac_toe">Code</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/tests/test_games.py">Tests</a></div>
-        </article>
-        <article>
-          <span class="number">05</span>
-          <div><h3>Key routing</h3><span class="tech">Chord · Static membership</span></div>
-          <p>Start at node 31 with the key “echo”. Its slot is zero, so the lookup wraps around to node 2. <a href="#routing" id="wrap">Try it ↑</a></p>
-          <div class="links"><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md#chord">Run</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/tree/main/chord">Code</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/tests/test_chord.py">Tests</a></div>
-        </article>
-        <article>
-          <span class="number">06</span>
-          <div><h3>Replicated counter</h3><span class="tech">gRPC · Raft-style elections</span></div>
-          <p>Isolate the leader and add 3. Watch the proposed total reach 6 while the committed value stays at 3. <a href="#quorum">Replay ↓</a></p>
-          <div class="links"><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md#replicated-counter">Run</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/tree/main/raft">Code</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/tests/test_raft.py">Tests</a></div>
-        </article>
+    <div class="facts">
+      <dl class="wrap">
+        <div><dt>Integers verified</dt><dd>25 million</dd></div>
+        <div><dt>Opening requests</dt><dd>128</dd></div>
+        <div><dt>Chord routes</dt><dd>192</dd></div>
+        <div><dt>Replicas to commit</dt><dd>2 of 3</dd></div>
+      </dl>
+    </div>
+    <section class="section wrap" id="systems">
+      <div class="eyebrow">Experiment library</div>
+      <h2>Explore the six systems</h2>
+      <div class="menu" aria-label="Select a system" role="group">
+        <a href="#udp"><span>01 / UDP</span>File transfer</a>
+        <a href="#tcp"><span>02 / TCP</span>Parallel sort</a>
+        <a href="#weather"><span>03 / ZeroMQ</span>Weather</a>
+        <a href="#games"><span>04 / gRPC</span>Multiplayer</a>
+        <a href="#chord"><span>05 / Chord</span>Key routing</a>
+        <a href="#raft"><span>06 / Raft</span>Elections</a>
+      </div>
+      <div class="experiment">
+        <div class="guide-text">
+          <div class="eyebrow" id="kind"></div>
+          <h3 id="question"></h3>
+          <p id="context"></p>
+          <div class="run-line"><code id="command"></code></div>
+          <div class="case-links">
+            <a id="case-study">Case study ↗</a>
+            <a id="code-link">Code ↗</a>
+            <a id="test-link">Tests ↗</a>
+            <a id="trace-link">Data ↗</a>
+          </div>
+        </div>
+        <div class="instruments">
+          <section data-case="udp" aria-label="UDP retry trace">
+            <div class="switch" id="udp-mode" role="group" aria-label="Delivery mode"></div>
+            <div class="wire">
+              <div class="legend"><span>Client</span><span>Receiver</span></div>
+              <div id="packets"></div>
+            </div>
+            <p class="reading" id="receipt" role="status"></p>
+          </section>
+          <section data-case="tcp" aria-label="TCP benchmark" hidden>
+            <div class="switch" id="trial" role="group" aria-label="Select a benchmark trial"></div>
+            <div id="timing" role="status"></div>
+            <p class="reading" id="hardware"></p>
+          </section>
+          <section data-case="weather" aria-label="Sensor dashboard" hidden>
+            <div class="legend"><span>Weather topic</span><span id="seconds"></span></div>
+            <div id="sensors" role="status"></div>
+            <div class="series" id="samples"></div>
+            <div class="slider">
+              <input aria-label="Seconds since the first reading" id="clock" type="range" min="25" max="50" value="29">
+              <button id="tick">+1 second</button>
+            </div>
+            <div class="legend co2"><span>CO₂ topic</span><span>Simulated alert</span></div>
+            <div class="series" id="alerts"></div>
+          </section>
+          <section data-case="games" aria-label="Tic-Tac-Toe race" hidden>
+            <div class="switch" id="game-mode" role="group" aria-label="Game replay"></div>
+            <div id="race">
+              <div class="legend"><span>Choose a board</span><span>8 requests each</span></div>
+              <div id="boards" role="group" aria-label="Recorded games"></div>
+              <div class="legend"><span>16 accepted · 112 rejected</span><span>Requests</span></div>
+              <div id="attempts" role="group" aria-label="Inspect an opening request"></div>
+              <p class="reading" id="decision" role="status"></p>
+            </div>
+            <div id="match" hidden>
+              <div id="grid" aria-label="First game board"></div>
+              <div class="switch" id="moves" role="group" aria-label="Choose a move"></div>
+              <p class="reading" id="outcome" role="status"></p>
+            </div>
+          </section>
+          <section data-case="chord" aria-label="Recorded Chord operations" hidden>
+            <div class="switch" id="operations" role="group" aria-label="Select a key operation"></div>
+            <p class="legend"><span id="key-name"></span><span id="key-slot"></span></p>
+            <div id="journey" role="status"></div>
+            <p class="reading" id="reply"></p>
+            <div class="under">
+              <a href="#routing" id="follow">Inspect this route ↑</a>
+              <a href="#routing" id="wrap">Try wraparound ↑</a>
+            </div>
+          </section>
+          <section data-case="raft" aria-label="Controlled election" hidden>
+            <div class="switch" id="rounds" role="group" aria-label="Select an election step"></div>
+            <h4 id="motion"></h4>
+            <table class="ballots">
+              <thead><tr><th>Node</th><th>Role</th><th>Term</th><th>Vote</th><th>Value</th></tr></thead>
+              <tbody id="peers"></tbody>
+            </table>
+            <p class="reading" id="majority" role="status"></p>
+            <a href="#quorum">Quorum the three-node write failure ↓</a>
+          </section>
+        </div>
       </div>
     </section>
     <section class="night" id="quorum">

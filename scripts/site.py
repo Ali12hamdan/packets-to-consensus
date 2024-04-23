@@ -66,7 +66,15 @@ def build_data():
 def main():
     data = build_data()
     OUT.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "style.css", "app.js", "mark.svg", "social.png"):
+    for name in (
+        "index.html",
+        "style.css",
+        "experiments.css",
+        "app.js",
+        "experiments.js",
+        "mark.svg",
+        "social.png",
+    ):
         shutil.copyfile(ROOT / "site" / name, OUT / name)
     (OUT / "data.js").write_text(f"const observations = {json.dumps(data)};\n")
     print(f"Built {sum(map(len, data['routes'].values()))} routes and six system demos")
