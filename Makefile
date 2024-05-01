@@ -92,3 +92,7 @@ demo-chord: proto
 demo-raft: demo demo-election
 
 demos: demo-udp demo-tcp demo-weather demo-games demo-chord demo-raft
+
+.PHONY: screenshots
+screenshots: site
+	uv run --locked --group browser python -m scripts.browser --screenshots
