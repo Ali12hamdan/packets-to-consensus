@@ -59,7 +59,9 @@ def select_case(page, case):
     page.locator(f'.menu a[href="#{case}"]').click()
     page.locator(f'[data-case="{case}"]').wait_for()
     assert page.locator("[data-case]:visible").count() == 1
-    assert page.locator("#case-study").get_attribute("href").endswith(f"/{case}.md")
+    link = page.locator("#case-study").get_attribute("href")
+    path, anchor = link.split("/blob/main/")[1].split("#")
+    assert f"## {anchor.replace('-', ' ')}" in (ROOT / path).read_text().lower()
 
 
 def check_cases(page):

@@ -21,6 +21,10 @@ const cases = {
     "Four nodes need three votes. Step through a split vote, a new election and a leader failure. We control the order of the RPCs to make the tie repeatable. This counter keeps state in memory.",
     "raft", "election"],
 };
+const notes = {
+  udp: "udp-transfer", tcp: "tcp-sorting", weather: "weather-streams",
+  games: "multiplayer-games", chord: "chord-routing", raft: "replicated-counter",
+};
 const menu = [...document.querySelectorAll(".menu a")];
 const rootUrl = "https://github.com/Ali12hamdan/packets-to-consensus/";
 const number = (n) => n.toLocaleString("en-US");
@@ -42,7 +46,7 @@ function openCase() {
   byId("question").textContent = question;
   byId("context").textContent = context;
   byId("command").textContent = id === "tcp" ? "make benchmark" : "make demo-" + id;
-  byId("case-study").href = rootUrl + "blob/main/docs/systems/" + id + ".md";
+  byId("case-study").href = rootUrl + "blob/main/VERIFICATION.md#" + notes[id];
   byId("code-link").href = rootUrl + "tree/main/" + folder;
   byId("test-link").href = rootUrl + "blob/main/tests/test_" + id + ".py";
   byId("trace-link").href = rootUrl + "blob/main/docs/evidence/" + data + ".json";
