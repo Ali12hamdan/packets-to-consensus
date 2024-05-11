@@ -23,3 +23,10 @@ check: lint test
 
 full:
 	$(PY) scripts/full_sort.py
+
+.PHONY: weather chord raft
+weather:
+	$(PY) launch.py weather
+
+chord raft: proto
+	$(PY) launch.py $@
