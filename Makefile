@@ -30,3 +30,7 @@ weather:
 
 chord raft: proto
 	$(PY) launch.py $@
+
+.PHONY: demo
+demo: proto
+	$(PY) raft/demo.py

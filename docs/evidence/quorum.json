@@ -1,0 +1,52 @@
+[
+  {
+    "action": "Add 2 through A",
+    "ms": 64,
+    "proposed": 2,
+    "values": [
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "action": "Pause A and add 1",
+    "ms": 128,
+    "proposed": 3,
+    "values": [
+      3,
+      null,
+      3
+    ]
+  },
+  {
+    "action": "Pause B and add 3",
+    "ms": 1349,
+    "proposed": 6,
+    "values": [
+      3,
+      null,
+      null
+    ]
+  },
+  {
+    "action": "Resume A",
+    "ms": 1745,
+    "proposed": 6,
+    "values": [
+      6,
+      6,
+      null
+    ]
+  },
+  {
+    "action": "Resume B",
+    "ms": 2142,
+    "proposed": 6,
+    "values": [
+      6,
+      6,
+      6
+    ]
+  }
+]
