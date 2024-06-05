@@ -34,3 +34,7 @@ chord raft: proto
 .PHONY: demo
 demo: proto
 	$(PY) raft/demo.py
+
+.PHONY: site
+site:
+	python3 -m scripts.site

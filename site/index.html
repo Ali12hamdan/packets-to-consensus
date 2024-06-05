@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Packets to Consensus · Ali Hamdan</title>
+  <meta name="description" content="Six runnable Python network systems by Ali Hamdan. Trace a Chord lookup and replay a three-node counter losing its majority.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#systems">Skip to systems</a>
+  <div class="night" id="top">
+    <header class="wrap">
+      <a class="brand" href="#top"><img src="mark.svg" width="38" height="38" alt=""> Ali Hamdan</a>
+      <nav aria-label="Page">
+        <a href="#systems">Systems</a>
+        <a class="repo" href="https://github.com/Ali12hamdan/packets-to-consensus">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <div class="hero wrap">
+      <div class="intro">
+        <div class="eyebrow"><span class="pulse"></span> Distributed systems in Python</div>
+        <h1>Packets to<br><span>Consensus</span></h1>
+        <p>What happens when a message goes missing? Follow six experiments from the first UDP packet to a leader losing its majority.</p>
+        <div class="actions">
+          <a class="primary" href="#systems">Explore all six <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md">Run locally <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <section class="explorer" aria-label="Chord routing explorer">
+        <h2 class="eyebrow">Chord lookup <span>6 nodes / 32 slots</span></h2>
+        <div class="orbit">
+          <svg viewBox="0 0 400 400" aria-hidden="true">
+            <circle class="track" cx="200" cy="200" r="151"/>
+            <circle class="ticks" cx="200" cy="200" r="187" pathLength="180"/>
+            <circle class="guide" cx="200" cy="200" r="119"/>
+            <path class="cross" d="M5 200h48m294 0h48M200 5v48m0 294v48"/>
+            <g id="links"></g>
+          </svg>
+          <div class="readout" aria-hidden="true">
+            <span class="eyebrow" id="slot"></span>
+            <strong id="owner"></strong>
+            <span class="eyebrow">Owner</span>
+          </div>
+          <div id="members" role="group" aria-label="Select an entry node"></div>
+        </div>
+        <div class="controls">
+          <label for="key">Key</label>
+          <input id="key" value="Kazan" spellcheck="false" maxlength="64" autocomplete="off">
+          <div class="path" id="path" role="status"></div>
+          <button type="button" class="cycle" id="sample" aria-label="Try next example" title="Try next example">↻</button>
+        </div>
+        <p class="hint">Choose a node or type a key. Routes come from the <a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/chord/ring.py">Python router</a>.</p>
+      </section>
+    </div>
+  </div>
+  <main>
+    <section class="wrap section" id="systems">
+      <div class="eyebrow">System index</div>
+      <h2>Six ways to move data</h2>
+      <div class="index">
+        <article>
+          <span class="number">01</span>
+          <div><h3>Reliable uploads</h3><span class="tech">UDP · Stop-and-wait</span></div>
+          <p>Drop the final acknowledgement. The client retries and the server saves the file exactly once.</p>
+          <div class="links"><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md#reliable-udp">Run</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/tree/main/udp_transfer">Code</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/tests/test_udp.py">Tests</a></div>
+        </article>
+        <article>
+          <span class="number">02</span>
+          <div><h3>Parallel sorting</h3><span class="tech">TCP · Threads &amp; processes</span></div>
+          <p>Download 100 lists over TCP and verify all 25 million integers after sorting them in parallel.</p>
+          <div class="links"><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md#concurrent-tcp">Run</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/tree/main/tcp_sort">Code</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/tests/test_tcp.py">Tests</a></div>
+        </article>
+        <article>
+          <span class="number">03</span>
+          <div><h3>Weather streams</h3><span class="tech">ZeroMQ · Publish/subscribe</span></div>
+          <p>Pause the publisher. Queries discard readings as they pass the 30-second window, even in silence.</p>
+          <div class="links"><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md#weather-streams">Run</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/tree/main/weather">Code</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/tests/test_weather.py">Tests</a></div>
+        </article>
+        <article>
+          <span class="number">04</span>
+          <div><h3>Multiplayer games</h3><span class="tech">gRPC · Concurrent turns</span></div>
+          <p>Race eight opening moves in each of 16 Tic-Tac-Toe games. Only one move per game can win the race.</p>
+          <div class="links"><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md#multiplayer-tic-tac-toe">Run</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/tree/main/tic_tac_toe">Code</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/tests/test_games.py">Tests</a></div>
+        </article>
+        <article>
+          <span class="number">05</span>
+          <div><h3>Key routing</h3><span class="tech">Chord · Static membership</span></div>
+          <p>Start at node 31 with the key “echo”. Its slot is zero, so the lookup wraps around to node 2. <a href="#top" id="wrap">Try it ↑</a></p>
+          <div class="links"><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md#chord">Run</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/tree/main/chord">Code</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/tests/test_chord.py">Tests</a></div>
+        </article>
+        <article>
+          <span class="number">06</span>
+          <div><h3>Replicated counter</h3><span class="tech">gRPC · Raft-style elections</span></div>
+          <p>Isolate the leader and add 3. Watch the proposed total reach 6 while the committed value stays at 3.</p>
+          <div class="links"><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md#replicated-counter">Run</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/tree/main/raft">Code</a><a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/tests/test_raft.py">Tests</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Packets to Consensus · Ali Hamdan</span>
+    <a href="https://github.com/Ali12hamdan/packets-to-consensus/blob/main/VERIFICATION.md">Results and limits ↗</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

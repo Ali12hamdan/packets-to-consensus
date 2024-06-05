@@ -1,0 +1,85 @@
+"use strict";
+
+const { nodes, routes, examples } = observations;
+const byId = (id) => document.getElementById(id);
+const keyInput = byId("key");
+const members = byId("members");
+const point = (index, radius = 151) => {
+  const angle = 2 * Math.PI * index / nodes.length;
+  return [200 + radius * Math.sin(angle), 200 - radius * Math.cos(angle)];
+};
+let entry = examples[0].start;
+let example = 0;
+
+// The low five bits of Adler-32 come from the first running sum.
+function slotOf(key) {
+  const bytes = new TextEncoder().encode(key);
+  return bytes.reduce((sum, byte) => (sum + byte) % 65521, 1) % routes[entry].length;
+}
+
+function drawHop(from, to) {
+  const start = nodes.indexOf(from);
+  const end = nodes.indexOf(to);
+  const turns = (end - start + nodes.length) % nodes.length;
+  const arc = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  // Draw finger jumps inside the ring so a skipped node never looks like a hop.
+  const radius = turns === 1 ? 151 : 110;
+  const sweep = turns > nodes.length / 2 ? 1 : 0;
+  const line = turns === 1
+    ? `M${point(start)} A151 151 0 0 1 ${point(end)}`
+    : `M${point(start)} Q${point(start, radius)} ${point(start + .24, radius)}
+       A110 110 0 ${sweep} 1 ${point(end - .24, radius)}
+       Q${point(end, radius)} ${point(end)}`;
+  arc.setAttribute("d", line);
+  byId("links").append(arc);
+  const arrow = document.createElementNS(arc.namespaceURI, "path");
+  const middle = start + turns / 2;
+  const [x, y] = point(middle, radius);
+  arrow.setAttribute("transform", `translate(${x} ${y}) rotate(${360 * middle / nodes.length})`);
+  arrow.setAttribute("d", "M-5 -6 2 0 -5 6");
+  byId("links").append(arrow);
+}
+
+function lookup() {
+  const slot = slotOf(keyInput.value);
+  const path = routes[entry][slot];
+  const owner = path.at(-1);
+  byId("owner").textContent = owner;
+  byId("slot").textContent = "Slot " + slot;
+  byId("path").textContent = path.length === 1 ? `${owner} · local` : path.join(" → ");
+  byId("path").setAttribute("aria-label", `Slot ${slot}, route ${path.join(" to ")}, owner ${owner}`);
+  byId("links").replaceChildren();
+  path.slice(1).forEach((to, i) => drawHop(path[i], to));
+  nodes.forEach((node, i) => {
+    const button = members.children[i];
+    button.setAttribute("aria-pressed", node === entry);
+    button.classList.toggle("used", path.includes(node));
+    button.classList.toggle("owns", node === owner);
+  });
+}
+
+function loadExample(index) {
+  example = index;
+  entry = examples[index].start;
+  keyInput.value = examples[index].key;
+  lookup();
+}
+
+nodes.forEach((node, i) => {
+  const button = document.createElement("button");
+  const [x, y] = point(i);
+  button.style.left = x / 4 + "%";
+  button.style.top = y / 4 + "%";
+  button.textContent = node;
+  button.setAttribute("aria-label", "Start at node " + node);
+  button.title = "Start at node " + node;
+  button.addEventListener("click", () => {
+    entry = node;
+    lookup();
+  });
+  members.append(button);
+});
+keyInput.addEventListener("input", lookup);
+byId("sample").addEventListener("click", () => loadExample((example + 1) % examples.length));
+byId("wrap").addEventListener("click", () => loadExample(1));
+loadExample(0);
