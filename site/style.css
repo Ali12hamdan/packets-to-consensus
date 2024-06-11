@@ -151,3 +151,63 @@ footer span { margin-right: auto; font-weight: 600; }
   .actions span { font-size: 16px; margin-left: 2px; }
   .tech { font-size: 11px; }
 }
+
+/* Quorum replay */
+#routing { scroll-margin-top: 40px; }
+.replay { display: grid; grid-template-columns: 2fr 3fr; gap: 7%; }
+.replay p, .evidence { color: #c1d1d8; font-size: 17px; line-height: 1.55; }
+.steps { display: grid; gap: 3px; margin-top: 20px; }
+.steps button {
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.steps span { color: var(--mint); font: 14px var(--mono); margin-right: 20px; }
+.steps button[aria-pressed="true"], .steps button:hover { background: #20414a; }
+.steps button[aria-pressed="true"]::after { content: "→"; float: right; color: var(--mint); }
+.snapshot { padding: clamp(22px, 3.5vw, 46px); border: 1px solid #36525b; border-radius: 19px; background: #112833; }
+.details, .cluster {
+  display: flex;
+  justify-content: space-between;
+  color: var(--quiet);
+  font: 600 13px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.details { padding-bottom: 16px; border-bottom: 1px solid #344d56; }
+.cluster { margin: 32px 0; gap: 12px; }
+.cluster div { width: 30%; text-align: center; }
+.cluster strong {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: min(96px, 100%);
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  background: #18433e;
+  color: var(--mint);
+  font: bold clamp(28px, 3.3vw, 42px) Arial, sans-serif;
+  margin: 0 auto 14px;
+}
+.cluster .paused { font: bold 15px var(--mono); border: 1px dashed #7e9ca8; background: transparent; color: var(--quiet); }
+.cluster .pending { color: var(--gold); background: #3a3831; }
+.snapshot p { min-height: 4.65em; margin-top: 10px; }
+.evidence { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px 26px; font-size: 15px; }
+.evidence span { margin-right: auto; }
+.evidence a, code { color: var(--mint); }
+@media (max-width: 860px) {
+  .replay { gap: 4%; }
+  .cluster { font-size: 11px; }
+}
+@media (max-width: 780px) {
+  .replay { display: block; }
+  .steps { margin-bottom: 22px; }
+  .steps button { padding: 11px 14px; }
+  .snapshot { padding: 22px 18px; }
+  .snapshot p { min-height: 6.2em; }
+  .cluster { margin: 22px auto; }
+  .evidence span { width: 100%; }
+}

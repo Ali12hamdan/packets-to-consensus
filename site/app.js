@@ -83,3 +83,37 @@ keyInput.addEventListener("input", lookup);
 byId("sample").addEventListener("click", () => loadExample((example + 1) % examples.length));
 byId("wrap").addEventListener("click", () => loadExample(1));
 loadExample(0);
+
+const captions = [
+  ["All three agree", "Follower A forwards the increment to the leader. All three nodes report the new committed value."],
+  ["Two votes are enough", "A pauses. The leader and B can still form a majority, so the next increment commits."],
+  ["Accepted, still pending", "Both followers are paused. The leader accepts another 3 but cannot commit it alone. Six reads over 1.2 seconds all returned 3."],
+  ["The majority returns", "A acknowledges the pending proposal. The leader commits it, and A learns the new value. The client never resends the increment."],
+  ["All three agree again", "B resumes and catches up from the next snapshot. All three nodes now report the same total."],
+];
+
+function showStep(index) {
+  const { ms, proposed, values } = observations.trace[index];
+  Array.from(byId("steps").children).forEach((button, i) => {
+    button.setAttribute("aria-pressed", i === index);
+  });
+  byId("time").textContent = "+" + (ms / 1000).toFixed(3) + " s";
+  byId("total").textContent = "Proposed " + proposed;
+  document.querySelectorAll(".cluster strong").forEach((node, i) => {
+    node.textContent = values[i] ?? "Off";
+    node.classList.toggle("paused", values[i] === null);
+    node.classList.toggle("pending", values[i] !== null && proposed !== values[i]);
+  });
+  byId("result").textContent = captions[index][0];
+  byId("detail").textContent = captions[index][1];
+}
+
+observations.trace.forEach((step, index) => {
+  const button = document.createElement("button");
+  const number = document.createElement("span");
+  number.textContent = String(index + 1).padStart(2, "0");
+  button.append(number, step.action);
+  button.addEventListener("click", () => showStep(index));
+  byId("steps").append(button);
+});
+showStep(2);
