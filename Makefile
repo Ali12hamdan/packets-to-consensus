@@ -38,3 +38,10 @@ demo: proto
 .PHONY: site
 site:
 	python3 -m scripts.site
+
+.PHONY: browser cover
+browser: site
+	uv run --locked --group browser python -m scripts.browser
+
+cover: site
+	uv run --locked --group browser python -m scripts.browser --cover

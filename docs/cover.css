@@ -1,0 +1,27 @@
+/* Framing for the 1280 × 640 social preview, rendered from the explorer. */
+header, main, footer, .intro p, .actions, .explorer h2, .controls, .hint {
+  display: none;
+}
+.hero { height: 640px; padding: 0; width: 1110px; gap: 5%; }
+.intro .eyebrow { font-size: 16px; }
+h1 { font-size: 109px; margin-block: 36px 45px; }
+.intro::after {
+  content: "UDP  /  TCP  /  ZeroMQ  /  gRPC  /  Chord  /  Raft";
+  display: block;
+  font: 18px var(--mono);
+  color: #c1d1d8;
+}
+.night::after {
+  content: "Ali Hamdan";
+  position: absolute;
+  bottom: 56px;
+  left: 85px;
+  font-weight: bold;
+  font-size: 22px;
+  letter-spacing: -.03em;
+}
+.explorer { width: 490px; }
+.orbit { width: 100%; }
+#members button { font-size: 23px; }
+.readout strong { font-size: 80px; }
+.readout .eyebrow { font-size: 16px; }
