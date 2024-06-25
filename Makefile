@@ -45,3 +45,17 @@ browser: site
 
 cover: site
 	uv run --locked --group browser python -m scripts.browser --cover
+
+.PHONY: help
+help:
+	@echo "make setup    Install locked dependencies and compile gRPC schemas"
+	@echo "make demo     Run a three-node loss-of-quorum scenario"
+	@echo "make check    Run Ruff and all unit and network tests"
+	@echo "make full     Sort and verify 25 million integers over TCP"
+	@echo "make weather  Start the publisher and both subscribers"
+	@echo "make chord    Start a six-node hash ring"
+	@echo "make raft     Start a three-node replicated counter"
+	@echo "make site     Build the static explorer in build/site"
+	@echo "make browser  Exercise the site in local Chrome"
+	@echo "make cover    Refresh the repository preview image"
+	@echo "See RUN.md for the server and client commands for each system."
