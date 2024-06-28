@@ -1,6 +1,8 @@
 [project]
 name = "packets-to-consensus"
-version = "0.1.0"
+version = "1.0.0"
+authors = [{ name = "Ali Hamdan" }]
+readme = "README.md"
 description = "Six runnable Python systems, from datagrams to replicated state"
 requires-python = ">=3.11"
 dependencies = [
@@ -8,6 +10,12 @@ dependencies = [
   "grpcio-tools>=1.71,<2",
   "pyzmq>=26,<29",
 ]
+
+[project.urls]
+Homepage = "https://ali12hamdan.github.io/packets-to-consensus/"
+Repository = "https://github.com/Ali12hamdan/packets-to-consensus"
+Documentation = "https://github.com/Ali12hamdan/packets-to-consensus/blob/main/RUN.md"
+Issues = "https://github.com/Ali12hamdan/packets-to-consensus/issues"
 
 [dependency-groups]
 browser = [
